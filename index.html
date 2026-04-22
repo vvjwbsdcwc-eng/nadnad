@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For nadabening 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            /* Background pink yang indah */
+            background: linear-gradient(135deg, #ffc2d9 0%, #ffa6c9 50%, #ff8ab8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .text-container {
+            z-index: 10;
+            text-align: center;
+            pointer-events: none;
+            /* Animasi detak jantung pada teks */
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        h1 {
+            font-size: 6vw;
+            color: #e0ffff; /* Warna teks agak cyan keputihan seperti di gambar */
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.8), 
+                0 0 20px rgba(175, 238, 238, 0.6), 
+                0 0 30px rgba(175, 238, 238, 0.4);
+            margin: 0;
+            letter-spacing: 3px;
+            text-transform: capitalize;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 10vw;
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Styling untuk love yang mengambang (muter-muter) */
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: swirl linear infinite;
+            z-index: 1;
+            /* Memberikan efek bayangan agar terlihat agak 3D */
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+            /* Menyesuaikan posisi tengah elemen */
+            margin-top: -15px;
+            margin-left: -15px;
+        }
+
+        @keyframes swirl {
+            0% {
+                transform: rotate(var(--start-angle)) translateX(var(--radius)) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+                transform: rotate(calc(var(--start-angle) + 36deg)) translateX(var(--radius)) scale(1);
+            }
+            90% {
+                opacity: 0.8;
+                transform: rotate(calc(var(--end-angle) - 36deg)) translateX(var(--radius)) scale(1);
+            }
+            100% {
+                transform: rotate(var(--end-angle)) translateX(var(--radius)) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="text-container">
+        <h1>I Love You nadabening</h1>
+    </div>
+
+    <script>
+        // Array emoji love untuk variasi
+        const heartEmojis = ['❤️', '💖', '💗', '💕', '💓', '💘'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            
+            // Pilih emoji love secara acak
+            heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.classList.add('heart');
+            
+            // Sudut awal acak untuk posisi putaran (0 hingga 360 derajat)
+            const startAngle = Math.random() * 360;
+            // Menentukan arah putaran (searah atau berlawanan arah jarum jam)
+            const direction = Math.random() > 0.5 ? 360 : -360; 
+            const endAngle = startAngle + direction;
+
+            // Radius putaran acak (jarak dari tengah) dari 5vw hingga 55vw
+            const radius = Math.random() * 50 + 5; 
+            
+            // Set variabel CSS yang akan digunakan di animasi
+            heart.style.setProperty('--start-angle', startAngle + 'deg');
+            heart.style.setProperty('--end-angle', endAngle + 'deg');
+            heart.style.setProperty('--radius', radius + 'vw');
+            
+            // Durasi putaran acak (antara 4 hingga 10 detik)
+            const duration = Math.random() * 6 + 4; 
+            heart.style.animationDuration = duration + 's';
+            
+            // Ukuran acak (1rem sampai 3rem)
+            const size = Math.random() * 2 + 1; 
+            heart.style.fontSize = size + 'rem';
+
+            document.body.appendChild(heart);
+            
+            // Hapus elemen love setelah animasinya selesai agar tidak menumpuk
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // Buat love secara terus menerus setiap interval yang cepat (agar ramai)
+        setInterval(createHeart, 150);
+
+        // Buat beberapa love di awal secara cepat agar layar langsung terlihat penuh
+        for(let i = 0; i < 40; i++) {
+            setTimeout(createHeart, Math.random() * 2000);
+        }
+    </script>
+</body>
+</html>
